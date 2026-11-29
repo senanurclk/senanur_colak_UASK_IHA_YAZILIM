@@ -8,7 +8,42 @@ Drone'un ilk olarak kalkış yapması, haritada işaretlenen noktalara sırayla 
 
 
 # Pseudocode
+```
+BAŞLA
+  Uçuş kontrolcüsünü, sensörleri kamerayı ve görev bilgisayarını başlat
+  Batarya seviyesini, GPS uydu sayısını ve sensör kalibrasyonunu kontrol et
 
+  EĞER sensörler hazır DEĞİLSE VEYA GPS kilidi yetersizSE:
+    Yer istasyonuna "Kalkışa hazır değil" uyarısı gönder
+    Sistem hazır olana kadar BEKLE
+  DEĞİLSE:
+    Görev rotasını waypoint listesini uçuş kontrolcüsüne yükle
+    Motorları çalıştır ve belirlenen kalkış irtifasına yüksel
+
+  GÖREV_TAMAMLANDI = YANLIŞ
+
+  GÖREV_TAMAMLANDI YANLIŞ OLDUĞU SÜRECE:
+    Batarya, kumanda, telemetri bağlantısı ve geofence sınırını kontrol et
+
+    EĞER batarya kritik seviyedeyse VEYA bağlantı koptuysa VEYA sınır aşıldıysa:
+      Kalkış noktasına dön RTL veya güvenli iniş başlat
+      GÖREV_TAMAMLANDI = DOĞRU
+      DÖNGÜDEN ÇIK
+
+    Sıradaki waypoint noktasına doğru uç
+    Kameradan anlık görüntü al ve insan tespit algoritmasını çalıştır
+
+    EĞER hedef tespit edildiyse:
+      Drone'un anlık GPS koordinatını, saati ve görüntüyü yer istasyonuna gönder
+
+    EĞER son waypoint noktasına ulaşıldıysa:
+      GÖREV_TAMAMLANDI = DOĞRU
+  DÖNGÜ SONU
+
+  Kalkış noktasına geri dön ve güvenli şekilde iniş yap
+  Motorları durdur ve uçuş loglarını kaydet
+BİTİR
+```
 
 # Sistem ve Veri Akış Diyagramı
 <img width="1032" height="699" alt="SistemVeriAkısDiyagramı drawio" src="https://github.com/user-attachments/assets/41d07161-a129-4ba6-866f-ba5075e8e4a4" />
