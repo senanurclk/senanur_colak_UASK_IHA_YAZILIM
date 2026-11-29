@@ -4,12 +4,14 @@ Tasarladığım drone multikopter yapısında bir İHA ve afet veya arama-kurtar
 # MVP Özellikleri
 Drone'un ilk olarak kalkış yapması, haritada işaretlenen noktalara sırayla uçması ve görev bitince kalkış noktasına dönüp inmesi gerekiyor çünkü keşif alanını sistematik taramak ve manuel kontrol yükünü azaltmak için bu temel şart. Bunu da ArduPilot veya PX4 uçuş kontrol yazılımı ile Mission Planner ya da QGroundControl üzerinden hazırlanan otonom görev modlarıyla yapabiliyoruz. Bunun yanında batarya yüzdesini veya voltajını, irtifayı, hızı, GPS durumunu ve anlık konumu yer istasyonuna göndermesi şart çünkü uçuşun güvenliğini takip etmek ve pil bitmeden aracı geri çağırmak gerekiyor, bu da uçuş kontrolcü ile yer istasyonu arasında MAVLink protokolü ve telemetri radyo modülleriyle sağlanıyor. Kameradan aldığı görüntüyü işleyip alanda insan veya hedef nesne algıladığında bunu işaretleyip koordinatıyla bildirmesi projenin ana amacını gerçekleştirmek için gerekli ve Raspberry Pi veya Jetson gibi bir görev bilgisayarında Python, OpenCV ve YOLOv8 benzeri bir modelle gerçekleştirilebiliyor. Bağlantı koptuğunda, batarya kritik seviyeye indiğinde veya GPS sensör hatası olduğunda otomatik güvenli moda geçmesi enkaz ya da engebeli alanda drone'un düşmesini veya kaybolmasını önlemek için kritik ve uçuş kontrol yazılımındaki RC, Battery ve EKF GPS failsafe ayarlarının RTL veya Land aksiyonlarına bağlanmasıyla çalışıyor. Son olarak belirlenen maksimum irtifa ve mesafe sınırının dışına çıkmaması ve iniş sırasında zemine güvenli yaklaşması çevredeki engellere çarpmamak için önemli ve geofence sınırları ile aşağı bakan mesafe sensörü verisinin uçuş kontrol yazılımına entegre edilmesiyle sağlanıyor.
 # Flowchart
+<img width="733" height="1312" alt="Flowchart drawio" src="https://github.com/user-attachments/assets/363cb00c-a123-4733-969a-95d4774952db" />
 
 
 # Pseudocode
 
 
 # Sistem ve Veri Akış Diyagramı
+<img width="1032" height="699" alt="SistemVeriAkısDiyagramı drawio" src="https://github.com/user-attachments/assets/41d07161-a129-4ba6-866f-ba5075e8e4a4" />
 
 
 # Sorun ve Çözüm Önerileri
